@@ -1,0 +1,709 @@
+{
+  "settings": {
+    "languages": [
+      "en"
+    ],
+    "forceNER": true,
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "en"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "en": {
+        "settings": {
+          "locale": "en",
+          "trainByDomain": false,
+          "tag": "domain-manager-en",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "hello": {
+            "intent": "greetings.hello",
+            "domain": "default"
+          },
+          "hi": {
+            "intent": "greetings.hello",
+            "domain": "default"
+          },
+          "hey,there": {
+            "intent": "greetings.hello",
+            "domain": "default"
+          },
+          "help,me": {
+            "intent": "ask.help",
+            "domain": "default"
+          },
+          "can,do,what,you": {
+            "intent": "ask.help",
+            "domain": "default"
+          },
+          "attend,is,my,what": {
+            "intent": "ask.attendance",
+            "domain": "default"
+          },
+          "attend,me,my,record,show": {
+            "intent": "ask.attendance",
+            "domain": "default"
+          },
+          "class,did,how,i,mani,miss": {
+            "intent": "ask.attendance",
+            "domain": "default"
+          },
+          "deadlin,fee": {
+            "intent": "ask.fees",
+            "domain": "default"
+          },
+          "fee,how,pay,to": {
+            "intent": "ask.fees",
+            "domain": "default"
+          },
+          "am,feel,i,stress": {
+            "intent": "counseling.stress",
+            "domain": "default"
+          },
+          "anxieti,exam,have,i": {
+            "intent": "counseling.stress",
+            "domain": "default"
+          },
+          "feel,i,sad": {
+            "intent": "counseling.stress",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "greetings.hello": "default",
+          "ask.help": "default",
+          "ask.attendance": "default",
+          "ask.fees": "default",
+          "counseling.stress": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "hello",
+            "intent": "greetings.hello"
+          },
+          {
+            "domain": "default",
+            "utterance": "hi",
+            "intent": "greetings.hello"
+          },
+          {
+            "domain": "default",
+            "utterance": "hey there",
+            "intent": "greetings.hello"
+          },
+          {
+            "domain": "default",
+            "utterance": "help me",
+            "intent": "ask.help"
+          },
+          {
+            "domain": "default",
+            "utterance": "what can you do",
+            "intent": "ask.help"
+          },
+          {
+            "domain": "default",
+            "utterance": "what is my attendance",
+            "intent": "ask.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "show me my attendance record",
+            "intent": "ask.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "how many classes did I miss",
+            "intent": "ask.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "fee deadline",
+            "intent": "ask.fees"
+          },
+          {
+            "domain": "default",
+            "utterance": "how to pay fees",
+            "intent": "ask.fees"
+          },
+          {
+            "domain": "default",
+            "utterance": "I am feeling stressed",
+            "intent": "counseling.stress"
+          },
+          {
+            "domain": "default",
+            "utterance": "I have exam anxiety",
+            "intent": "counseling.stress"
+          },
+          {
+            "domain": "default",
+            "utterance": "I feel sad",
+            "intent": "counseling.stress"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "en",
+              "tag": "nlu-en",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "hello": 1,
+              "hi": 1,
+              "hey": 1,
+              "there": 1,
+              "help": 1,
+              "me": 1,
+              "what": 1,
+              "can": 1,
+              "you": 1,
+              "do": 1,
+              "is": 1,
+              "my": 1,
+              "attend": 1,
+              "show": 1,
+              "record": 1,
+              "how": 1,
+              "mani": 1,
+              "class": 1,
+              "did": 1,
+              "i": 1,
+              "miss": 1,
+              "fee": 1,
+              "deadlin": 1,
+              "to": 1,
+              "pay": 1,
+              "am": 1,
+              "feel": 1,
+              "stress": 1,
+              "have": 1,
+              "exam": 1,
+              "anxieti": 1,
+              "sad": 1
+            },
+            "intents": {
+              "greetings.hello": 1,
+              "ask.help": 1,
+              "ask.attendance": 1,
+              "ask.fees": 1,
+              "counseling.stress": 1
+            },
+            "intentFeatures": {
+              "greetings.hello": {
+                "hello": 1,
+                "hi": 1,
+                "hey": 1,
+                "there": 1
+              },
+              "ask.help": {
+                "help": 1,
+                "me": 1,
+                "what": 1,
+                "can": 1,
+                "you": 1,
+                "do": 1
+              },
+              "ask.attendance": {
+                "what": 1,
+                "is": 1,
+                "my": 1,
+                "attend": 1,
+                "show": 1,
+                "me": 1,
+                "record": 1,
+                "how": 1,
+                "mani": 1,
+                "class": 1,
+                "did": 1,
+                "i": 1,
+                "miss": 1
+              },
+              "ask.fees": {
+                "fee": 1,
+                "deadlin": 1,
+                "how": 1,
+                "to": 1,
+                "pay": 1
+              },
+              "counseling.stress": {
+                "i": 1,
+                "am": 1,
+                "feel": 1,
+                "stress": 1,
+                "have": 1,
+                "exam": 1,
+                "anxieti": 1,
+                "sad": 1
+              }
+            },
+            "featuresToIntent": {
+              "hello": [
+                "greetings.hello"
+              ],
+              "hi": [
+                "greetings.hello"
+              ],
+              "hey": [
+                "greetings.hello"
+              ],
+              "there": [
+                "greetings.hello"
+              ],
+              "help": [
+                "ask.help"
+              ],
+              "me": [
+                "ask.help",
+                "ask.attendance"
+              ],
+              "what": [
+                "ask.help",
+                "ask.attendance"
+              ],
+              "can": [
+                "ask.help"
+              ],
+              "you": [
+                "ask.help"
+              ],
+              "do": [
+                "ask.help"
+              ],
+              "is": [
+                "ask.attendance"
+              ],
+              "my": [
+                "ask.attendance"
+              ],
+              "attend": [
+                "ask.attendance"
+              ],
+              "show": [
+                "ask.attendance"
+              ],
+              "record": [
+                "ask.attendance"
+              ],
+              "how": [
+                "ask.attendance",
+                "ask.fees"
+              ],
+              "mani": [
+                "ask.attendance"
+              ],
+              "class": [
+                "ask.attendance"
+              ],
+              "did": [
+                "ask.attendance"
+              ],
+              "i": [
+                "ask.attendance",
+                "counseling.stress"
+              ],
+              "miss": [
+                "ask.attendance"
+              ],
+              "fee": [
+                "ask.fees"
+              ],
+              "deadlin": [
+                "ask.fees"
+              ],
+              "to": [
+                "ask.fees"
+              ],
+              "pay": [
+                "ask.fees"
+              ],
+              "am": [
+                "counseling.stress"
+              ],
+              "feel": [
+                "counseling.stress"
+              ],
+              "stress": [
+                "counseling.stress"
+              ],
+              "have": [
+                "counseling.stress"
+              ],
+              "exam": [
+                "counseling.stress"
+              ],
+              "anxieti": [
+                "counseling.stress"
+              ],
+              "sad": [
+                "counseling.stress"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "en",
+                "tag": "nlu-en",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "hello",
+                "hi",
+                "hey",
+                "there",
+                "help",
+                "me",
+                "what",
+                "can",
+                "you",
+                "do",
+                "is",
+                "my",
+                "attend",
+                "show",
+                "record",
+                "how",
+                "mani",
+                "class",
+                "did",
+                "i",
+                "miss",
+                "fee",
+                "deadlin",
+                "to",
+                "pay",
+                "am",
+                "feel",
+                "stress",
+                "have",
+                "exam",
+                "anxieti",
+                "sad"
+              ],
+              "intents": [
+                "greetings.hello",
+                "ask.help",
+                "ask.attendance",
+                "ask.fees",
+                "counseling.stress"
+              ],
+              "perceptrons": [
+                [
+                  8.4501953125,
+                  8.487817764282227,
+                  4.481168270111084,
+                  4.481168270111084,
+                  -2.448922634124756,
+                  -2.845390558242798,
+                  -1.9998843669891357,
+                  -1.1313947439193726,
+                  -1.1313947439193726,
+                  -1.1313947439193726,
+                  -0.8652371764183044,
+                  -1.2617045640945435,
+                  -1.2617045640945435,
+                  -0.3793790340423584,
+                  -0.3793790340423584,
+                  -1.1128308773040771,
+                  -0.38580843806266785,
+                  -0.38580843806266785,
+                  -0.38580843806266785,
+                  -2.8294997215270996,
+                  -0.38580843806266785,
+                  -2.989469051361084,
+                  -2.2809414863586426,
+                  -0.6998804807662964,
+                  -0.6998804807662964,
+                  -0.5868498086929321,
+                  -1.5586986541748047,
+                  -0.5868498086929321,
+                  -0.8542910814285278,
+                  -0.8542910814285278,
+                  -0.8542910814285278,
+                  -0.9627479910850525,
+                  5.397294085938245
+                ],
+                [
+                  -1.3452532291412354,
+                  -1.3278182744979858,
+                  -0.7355316877365112,
+                  -0.7355316877365112,
+                  6.987420558929443,
+                  5.701135158538818,
+                  2.4716460704803467,
+                  3.447889804840088,
+                  3.447889804840088,
+                  3.447889804840088,
+                  -0.9053199887275696,
+                  -2.2737576961517334,
+                  -2.2737576961517334,
+                  -1.2975152730941772,
+                  -1.2975152730941772,
+                  -0.44143417477607727,
+                  -0.16618724167346954,
+                  -0.16618724167346954,
+                  -0.16618724167346954,
+                  -0.9192622303962708,
+                  -0.16618724167346954,
+                  -0.8958963751792908,
+                  -0.6335622072219849,
+                  -0.23793242871761322,
+                  -0.23793242871761322,
+                  -0.20971910655498505,
+                  -0.4552244246006012,
+                  -0.20971910655498505,
+                  -0.25199806690216064,
+                  -0.25199806690216064,
+                  -0.25199806690216064,
+                  -0.22821959853172302,
+                  1.4596761841139827
+                ],
+                [
+                  -0.4971948564052582,
+                  -0.4889454245567322,
+                  -0.3321424722671509,
+                  -0.3321424722671509,
+                  -1.2066749334335327,
+                  0.7205719351768494,
+                  1.8913663625717163,
+                  -0.7927629947662354,
+                  -0.7927629947662354,
+                  -0.7927629947662354,
+                  2.6842031478881836,
+                  4.611622333526611,
+                  4.611622333526611,
+                  1.9273520708084106,
+                  1.9273520708084106,
+                  1.9214420318603516,
+                  2.741609811782837,
+                  2.741609811782837,
+                  2.741609811782837,
+                  0.9106603860855103,
+                  2.741609811782837,
+                  -1.158008337020874,
+                  -0.30915170907974243,
+                  -0.7798998951911926,
+                  -0.7798998951911926,
+                  -0.5157536268234253,
+                  -1.1341432332992554,
+                  -0.5157536268234253,
+                  -0.5874767899513245,
+                  -0.5874767899513245,
+                  -0.5874767899513245,
+                  -0.5502487421035767,
+                  0.4869546770600459
+                ],
+                [
+                  -1.1057497262954712,
+                  -1.0927724838256836,
+                  -0.597897469997406,
+                  -0.597897469997406,
+                  -0.5260717272758484,
+                  -0.6681995987892151,
+                  -0.48121023178100586,
+                  -0.2741146683692932,
+                  -0.2741146683692932,
+                  -0.2741146683692932,
+                  -0.1851472109556198,
+                  -0.3303092420101166,
+                  -0.3303092420101166,
+                  -0.1154349073767662,
+                  -0.1154349073767662,
+                  1.4535198211669922,
+                  -0.5499947667121887,
+                  -0.5499947667121887,
+                  -0.5499947667121887,
+                  -1.148414134979248,
+                  -0.5499947667121887,
+                  7.533885478973389,
+                  5.4533162117004395,
+                  2.0718400478363037,
+                  2.0718400478363037,
+                  -0.17665034532546997,
+                  -0.35340964794158936,
+                  -0.17665034532546997,
+                  -0.17231957614421844,
+                  -0.17231957614421844,
+                  -0.17231957614421844,
+                  -0.13656775653362274,
+                  1.1806848145271445
+                ],
+                [
+                  -0.8688838481903076,
+                  -0.8614310026168823,
+                  -0.5085383057594299,
+                  -0.5085383057594299,
+                  -0.42523646354675293,
+                  -0.6001668572425842,
+                  -0.5052843689918518,
+                  -0.2528173625469208,
+                  -0.2528173625469208,
+                  -0.2528173625469208,
+                  -0.19336672127246857,
+                  -0.37210798263549805,
+                  -0.37210798263549805,
+                  -0.13045047223567963,
+                  -0.13045047223567963,
+                  -1.4446563720703125,
+                  -1.3164290189743042,
+                  -1.3164290189743042,
+                  -1.3164290189743042,
+                  5.712770462036133,
+                  -1.3164290189743042,
+                  -0.5306792855262756,
+                  -0.4247618019580841,
+                  -0.0848071351647377,
+                  -0.0848071351647377,
+                  1.5601532459259033,
+                  4.605136394500732,
+                  1.5601532459259033,
+                  2.5661566257476807,
+                  2.5661566257476807,
+                  2.5661566257476807,
+                  3.0454564094543457,
+                  0.8809735496982262
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "en",
+        "hello"
+      ],
+      [
+        "en",
+        "hi"
+      ],
+      [
+        "en",
+        "hey there"
+      ],
+      [
+        "en",
+        "help me"
+      ],
+      [
+        "en",
+        "what can you do"
+      ],
+      [
+        "en",
+        "what is my attendance"
+      ],
+      [
+        "en",
+        "show me my attendance record"
+      ],
+      [
+        "en",
+        "how many classes did I miss"
+      ],
+      [
+        "en",
+        "fee deadline"
+      ],
+      [
+        "en",
+        "how to pay fees"
+      ],
+      [
+        "en",
+        "I am feeling stressed"
+      ],
+      [
+        "en",
+        "I have exam anxiety"
+      ],
+      [
+        "en",
+        "I feel sad"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {
+      "en": {
+        "greetings.hello": [
+          {
+            "answer": "Hello! How can I help you today?"
+          }
+        ],
+        "ask.help": [
+          {
+            "answer": "I can help with questions about: Attendance, Fees, Scholarships, and Syllabus."
+          }
+        ],
+        "ask.attendance": [
+          {
+            "answer": "You can view your detailed attendance records on the 'My Attendance' page."
+          }
+        ],
+        "ask.fees": [
+          {
+            "answer": "Fee-related information is available on the Notice Board under the 'General' category."
+          }
+        ],
+        "counseling.stress": [
+          {
+            "answer": "It's okay to feel stressed. Taking short breaks can help. You can also find wellness resources in the E-Library."
+          }
+        ]
+      }
+    }
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {}
+}
